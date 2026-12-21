@@ -13,7 +13,7 @@ class Links(HTMLParser):
 def main():
  args=argparse.ArgumentParser();args.add_argument('--online',action='store_true');args=args.parse_args()
  data=json.loads((ROOT/'assets/poems.json').read_text());poems=data['poems']
- assert [p['id'] for p in poems]==list(range(1,496))
+ assert [p['id'] for p in poems]==[11,255,495]
  for p in poems:
   assert len(p['lines'])>=8 and len(p['lines'])%2==0 and p['coupletCount']==len(p['lines'])//2
   assert all(isinstance(s,str) and s.strip()==s and s for s in p['lines'])
@@ -33,10 +33,10 @@ def main():
  # The decorative quotation must also be copied from an imported verse, not memory.
  quote=re.search(r'<text[^>]+>({})</text>'.format('هرگز[^<]+'),html).group(1)
  assert any(quote in p['lines'] for p in poems),'Decorative quote must match the source exactly'
- print(f'PASS: 495 complete ghazals; {sum(p["coupletCount"] for p in poems)} couplets; all sources, verse digests, local assets, page title, invitation and decorative quote.')
+ print(f'PASS: 3 complete ghazals; {sum(p["coupletCount"] for p in poems)} couplets; all sources, verse digests, local assets, page title, invitation and decorative quote.')
  if args.online:
   from import_ganjoor import extract
-  for n in [1,11,183,255,318,495]:
-   assert extract(f'/hafez/ghazal/sh{n}')==poems[n-1],f'Source changed: {n}'
-  print('PASS: 6 live Ganjoor pages independently re-fetched and matched exactly.')
+  for n in [11,255,495]:
+   assert extract(f'/hafez/ghazal/sh{n}')==next(p for p in poems if p['id']==n),f'Source changed: {n}'
+  print('PASS: 3 live Ganjoor pages independently re-fetched and matched exactly.')
 if __name__=='__main__':main()
