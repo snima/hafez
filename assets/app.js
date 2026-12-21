@@ -132,7 +132,7 @@
       const response = await fetch('assets/poems.json');
       if (!response.ok) throw new Error('Poetry request failed');
       const source = await response.json();
-      if (!Array.isArray(source.poems) || source.poems.length !== 3 || source.poems.some(p => p.lines.length < 8 || p.lines.length % 2 !== 0)) throw new Error('Incomplete collection');
+      if (!Array.isArray(source.poems) || source.poems.length !== 495 || source.poems.some(p => p.lines.length < 8 || p.lines.length % 2 !== 0)) throw new Error('Incomplete collection');
       poems = source.poems;
       enableDraw(true); updateSave(); renderCollection(); openHash();
     } catch (error) {
