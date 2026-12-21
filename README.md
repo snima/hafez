@@ -10,7 +10,7 @@ A standalone Persian, right-to-left Hafez poetry website. It has its own reposit
 
 ## Poetry and provenance
 
-- All **495 complete ghazals** from [Ganjoor's Hafez / Ghazals collection](https://ganjoor.net/hafez/ghazal/), retrieved **2026-12-21**.
+- The initial edition includes **3 complete, source-verified ghazals (11, 255, 495)** from [Ganjoor's Hafez / Ghazals collection](https://ganjoor.net/hafez/ghazal/), retrieved **2026-12-21**.
 - Original verse text only. Each poem retains its number, source URL, couplet count, source attribution flag, and a digest of its original lines. Source comments, AI summaries, and modern paraphrases are not imported.
 - All couplets are displayed in their original order. Search normalization affects matching only, never the displayed text.
 - The decorative quotation comes from [ghazal 11](https://ganjoor.net/hafez/ghazal/sh11) and is checked against the imported text.
@@ -19,7 +19,7 @@ A standalone Persian, right-to-left Hafez poetry website. It has its own reposit
 
 ## Experience
 
-A random complete ghazal, direct links such as `#g255`, full-text Persian search, complete collection browsing, browser-local bookmarks, copying a poem with its source, and sharing a direct poem link. Immediate repeats are avoided.
+A random complete ghazal, direct links such as `#g255`, full-text Persian search, browsing this initial selection, browser-local bookmarks, copying a poem with its source, and sharing a direct poem link. Immediate repeats are avoided.
 
 The optional cat-food invitation is a personal remembrance. No payment, pledge, donation collection, purchase flow, or tracking is involved. Nothing about Mina is stated beyond the words supplied by the requester.
 
@@ -41,7 +41,7 @@ python3 scripts/verify.py
 python3 scripts/verify.py --online
 ```
 
-The offline check covers all original verse digests, collection completeness, source-link/number correspondence, asset references, page identity, and the exact decorative quotation. The online check independently re-fetches six source pages and compares the complete poems.
+The offline check covers all original verse digests, collection completeness, source-link/number correspondence, asset references, page identity, and the exact decorative quotation. The online check re-fetches the three source pages and compares the complete poems.
 
 `python3 scripts/import_ganjoor.py` retrieves original verse markup directly from Ganjoor. Changes in existing poem text or collection size require manual review; source updates are deliberately not automatic.
 
