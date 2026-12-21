@@ -22,7 +22,7 @@ def main():
  html=(ROOT/'index.html').read_text();dom=Links();dom.feed(html);assert len(set(dom.ids))==len(dom.ids)
  for link in dom.urls:
   if link.startswith('#'):assert link[1:] in dom.ids,link
-  elif not link.startswith(('https:','http:')):assert (ROOT/link).exists(),link
+  elif not link.startswith(('https:','http:')):assert (ROOT/link.split('?',1)[0]).exists(),link
  for css in (ROOT/'assets').glob('*.css'):
   for target in re.findall(r'url\(([^)]+)\)',css.read_text()):assert (css.parent/target.strip("'\"")).exists(),target
  for filename in ['vazirmatn-OFL.txt','notonaskharabic-OFL.txt']:assert (ROOT/'assets'/filename).exists()
