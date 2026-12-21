@@ -129,7 +129,7 @@
   window.addEventListener('hashchange', () => openHash());
   async function init() {
     try {
-      const response = await fetch('assets/poems.json');
+      const response = await fetch('assets/poems.json?v=2');
       if (!response.ok) throw new Error('Poetry request failed');
       const source = await response.json();
       if (!Array.isArray(source.poems) || source.poems.length !== 495 || source.poems.some(p => p.lines.length < 8 || p.lines.length % 2 !== 0)) throw new Error('Incomplete collection');
